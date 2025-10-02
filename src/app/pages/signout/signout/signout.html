@@ -1,0 +1,118 @@
+<form [formGroup]="registerForm" (ngSubmit)="sendRegister()" class="w-50 mx-auto bg-light p-4 mt-5 border border-1 rounded">
+
+  @if(errorMsg) {
+    <div class="alert alert-danger">
+      {{errorMsg}}
+    </div>
+  }
+
+  <div class="mt-3">
+    @let nameControl = registerForm.get('name');
+    <label for="name" class="text-success mb-1">Name</label>
+    <input formControlName="name" id="name" class="form-control" type="text" placeholder="Default input" aria-label="default input example"
+    [ngClass]=" {
+      'is-invalid':nameControl?.errors && nameControl?.touched,
+      'is-valid':!nameControl?.errors && nameControl?.touched
+
+    }">
+    @if(nameControl?.errors && nameControl?.touched) {
+      <div class="alert alert-danger">
+        @if(nameControl?.getError('required')) {
+          <P class="mb-0">Name is required</P>
+        }
+        @if(nameControl?.getError('minlength')) {
+          <P class="mb-0">minLength of name 3</P>
+        }
+      </div>
+
+    }
+  </div>
+
+  <div class="mt-3">
+    @let emailControl = registerForm.get('email');
+    <label for="email" class="text-success mb-1">Email</label>
+    <input formControlName="email" id="email" class="form-control" type="email" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':emailControl?.errors && emailControl?.touched,
+      'is-valid':!emailControl?.errors && emailControl?.touched
+    }">
+    @if(emailControl?.errors && emailControl?.touched) {
+      <div class="alert alert-danger">
+        @if(emailControl?.getError('required')) {
+          <P class="mb-0">Email is required</P>
+        }
+        @if(emailControl?.getError('email')) {
+          <P class="mb-0">Invalid Email</P>
+        }
+      </div>
+
+    }
+  </div>
+
+  <div class="mt-3">
+    @let passwordControl = registerForm.get('password');
+    <label for="password" class="text-success mb-1">Password</label>
+    <input formControlName="password" id="password" class="form-control" type="password" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':passwordControl?.errors && passwordControl?.touched,
+      'is-valid':!passwordControl?.errors && passwordControl?.touched
+    }">
+    @if(passwordControl?.errors && passwordControl?.touched) {
+      <div class="alert alert-danger">
+        @if(passwordControl?.getError('required')) {
+          <P class="mb-0">Password is required</P>
+        }
+        @if(passwordControl?.getError('pattern')) {
+          <P class="mb-0">Invalid Password</P>
+        }
+      </div>
+
+    }
+  </div>
+  <div class="mt-3">
+    @let ageControl = registerForm.get('age');
+    <label for="age" class="text-success mb-1">Age</label>
+    <input formControlName="age" id="age" class="form-control" type="number" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':ageControl?.errors && ageControl?.touched,
+      'is-valid':!ageControl?.errors && ageControl?.touched
+    }">
+    @if(ageControl?.errors && ageControl?.touched) {
+      <div class="alert alert-danger">
+        @if(ageControl?.getError('required')) {
+          <P class="mb-0">Age is required</P>
+        }
+        @if(ageControl?.getError('min')) {
+          <P class="mb-0">min age is 20</P>
+        }
+      </div>
+    }
+  </div>
+  <div class="mt-3">
+    @let phoneControl = registerForm.get('phone');
+    <label for="phone" class="text-success mb-1">Phone</label>
+    <input formControlName="phone" id="phone" class="form-control" type="tel" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':phoneControl?.errors && phoneControl?.touched,
+      'is-valid':!phoneControl?.errors && phoneControl?.touched
+    }">
+    @if(phoneControl?.errors && phoneControl?.touched) {
+      <div class="alert alert-danger">
+        @if(phoneControl?.getError('required')) {
+          <P class="mb-0">Phone is required</P>
+        }
+        @if(phoneControl?.getError('pattern')) {
+          <P class="mb-0">Invalid Egyptian Phone</P>
+        }
+      </div>
+
+    }
+  </div>
+
+  <button type="submit" class="btn btn-success mt-3 d-block mx-auto" [disabled]="registerForm.invalid">
+    Register
+    @if(isLoading) {
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    }
+  </button>
+</form>

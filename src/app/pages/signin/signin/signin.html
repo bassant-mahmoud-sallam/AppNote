@@ -1,0 +1,58 @@
+<form [formGroup]="loginForm" (ngSubmit)="sendLogin()" class="w-50 mx-auto bg-light p-4 mt-5 border border-1 rounded">
+
+  @if(errorMsg) {
+    <div class="alert alert-danger">
+      {{errorMsg}}
+    </div>
+  }
+
+  <div class="mt-3">
+    @let emailControl = loginForm.get('email');
+    <label for="email" class="text-success mb-1">Email</label>
+    <input formControlName="email" id="email" class="form-control" type="email" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':emailControl?.errors && emailControl?.touched,
+      'is-valid':!emailControl?.errors && emailControl?.touched
+    }">
+    @if(emailControl?.errors && emailControl?.touched) {
+      <div class="alert alert-danger">
+        @if(emailControl?.getError('required')) {
+          <P class="mb-0">Email is required</P>
+        }
+        @if(emailControl?.getError('email')) {
+          <P class="mb-0">Invalid Email</P>
+        }
+      </div>
+
+    }
+  </div>
+
+  <div class="mt-3">
+    @let passwordControl = loginForm.get('password');
+    <label for="password" class="text-success mb-1">Password</label>
+    <input formControlName="password" id="password" class="form-control" type="password" placeholder="Default input" aria-label="default input example"
+    [ngClass]="{
+      'is-invalid':passwordControl?.errors && passwordControl?.touched,
+      'is-valid':!passwordControl?.errors && passwordControl?.touched
+    }">
+    @if(passwordControl?.errors && passwordControl?.touched) {
+      <div class="alert alert-danger">
+        @if(passwordControl?.getError('required')) {
+          <P class="mb-0">Password is required</P>
+        }
+        @if(passwordControl?.getError('pattern')) {
+          <P class="mb-0">Invalid Password</P>
+        }
+      </div>
+
+    }
+  </div>
+
+  <button type="submit" class="btn btn-success mt-3 d-block mx-auto" [disabled]="loginForm.invalid">
+    Login
+    @if(isLoading) {
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    }
+  </button>
+</form>
+

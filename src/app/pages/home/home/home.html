@@ -1,0 +1,93 @@
+<div class="container">
+  <!-- add note -->
+    <!-- Button trigger modal -->
+  <button type="button" class="btn btn-success mx-auto d-block my-4" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+    Add New Note
+  </button>
+
+    <!-- Modal -->
+  <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="staticBackdropLabel">Add Note</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+
+          <form [formGroup]="addNoteForm" (ngSubmit)="addNote()">
+            <div class="mb-2">
+              <label for="title" class="text-success">Title</label>
+              <input formControlName="title" class="form-control" id="title" type="text">
+            </div>
+
+            <div>
+              <label for="content" class="text-success">Content</label>
+              <textarea formControlName="content" class="form-control" id="content" ></textarea>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-success" data-bs-dismiss="modal" [disabled]="addNoteForm.invalid">Post</button>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- input search -->
+  <input class="form-control" list="datalistOptions" id="exampleDataList" placeholder="Search by Title Note..." [(ngModel)]="text">
+  <!-- notes -->
+  <div class="row">
+    @for (note of listUserNotes | searchpipe:text; track note._id) {
+      <div class="col-md-4 g-3 mt-4">
+        <div class="inner shadow-lg bg-body-tertiary border-1 border-light rounded-4 p-4 ">
+          <h5 class="fw-bolder text-success">Title:</h5>
+          <p>{{note.title}}</p>
+          <h5 class="fw-bolder text-success">Content:</h5>
+          <p>{{note.content}}</p>
+          <div class="buttons">
+            <button class="btn btn-success w-100 mb-2" data-bs-toggle="modal" data-bs-target="#staticBackdropTwo" (click)="patchValues(note)">Update</button>
+            <button class="btn btn-danger w-100" (click)="deleteNote(note._id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- modal for update note -->
+    <!-- Modal -->
+      <!-- change id of modal (each modal has different id) -->
+    <div class="modal fade" id="staticBackdropTwo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="updateNoteForm" (ngSubmit)="updateNote()">
+              <div class="mb-2">
+                <label for="title" class="text-success">Title</label>
+                <input formControlName="title" class="form-control" id="title" type="text">
+              </div>
+
+              <div>
+                <label for="content" class="text-success">Content</label>
+                <textarea formControlName="content" class="form-control" id="content" ></textarea>
+              </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-success" data-bs-dismiss="modal" [disabled]="updateNoteForm.invalid">Update</button>
+              </div>
+            </form>
+
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
